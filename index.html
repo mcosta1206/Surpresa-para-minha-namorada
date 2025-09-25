@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login 💜</title>
+  <style>
+    body{min-height:100vh;margin:0;font-family:"Segoe UI",sans-serif;
+      background: linear-gradient(135deg,#c084fc,#e9d5ff);
+      display:flex;align-items:center;justify-content:center;padding:24px;}
+    .card{background:rgba(255,255,255,0.95);padding:28px;border-radius:14px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);width:360px;text-align:center;}
+    h2{color:#7c3aed;margin:0 0 12px 0;}
+    input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;}
+    button{background:#7c3aed;color:#fff;padding:12px;border:none;border-radius:10px;cursor:pointer;width:100%;}
+    .error{color:#c53030;margin-top:10px;display:none;}
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="Login">
+    <h2>Login da minha princesa 💕</h2>
+    <input id="username" type="text" placeholder="Usuário (ex: Carol)" />
+    <input id="password" type="password" placeholder="Senha (DDMMAAAA)" />
+    <button onclick="login()">Entrar</button>
+    <div class="error" id="error">Usuário ou senha incorretos.</div>
+  </div>
+
+  <script>
+    // Credenciais solicitadas
+    const CORRECT_USER = "Carol";
+    const CORRECT_PASS = "07072021";
+
+    function login(){
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const error = document.getElementById("error");
+
+      if(user === CORRECT_USER && pass === CORRECT_PASS){
+        // sucesso -> redireciona para surpresa.html
+        window.location.href = "surpresa.html";
+      } else {
+        error.style.display = "block";
+      }
+    }
+
+    // pequena conveniência: preenche usuário (opcional)
+    document.getElementById("username").value = "Carol";
+    document.getElementById("password").value = "";
+    document.getElementById("password").focus();
+  </script>
+</body>
+</html>
